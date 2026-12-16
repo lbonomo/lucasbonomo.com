@@ -86,7 +86,7 @@ function ensureCssMapPlugin() {
 
 export default defineConfig(({ mode }) => ({
   root: '.',
-  base: '/wp-content/themes/lb19/',
+  base: '/wp-content/themes/lb-2019/',
   server: {
     host: '0.0.0.0',
     port: 5173,
