@@ -11,3 +11,4 @@ vendor/
 .wp-cli/cache/
 otros/
 lucasbonomo.com-dump.sql
+.env

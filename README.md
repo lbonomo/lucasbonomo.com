@@ -7,7 +7,9 @@
    repository root (or use its absolute path from another directory). Downloads
    are cached daily in `tools/db/cache/`; use `tools/getProd.sh --force` to
    refresh them. Cache files older than seven days are removed after a successful
-   download and uploads sync.
+   download and uploads sync. Copy `.env.example` to `.env` and configure the
+   production SSH/database values before running the script. `.env` is ignored by
+   Git and must not be committed.
  - Download `uploads` folder. 
    `rsync -avr vanguard.com.ar:/var/www/lucasbonomo.com/wordpress/wp-content/uploads/* ./uploads/`
 

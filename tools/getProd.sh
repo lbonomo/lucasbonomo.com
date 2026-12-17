@@ -4,17 +4,35 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
-# Configuración
-ip=45.152.44.24
-port=65002
-user=u112496268
-domain=lucasbonomo.com
-public_dir=/home/$user/domains/$domain/public_html
-db_name=u112496268_IgTgF
-db_user=u112496268_WEq0k
-db_password=KPdSyDg1N8
-db_host=127.0.0.1
-dump_file=/home/$user/$domain-dump.sql
+ENV_FILE="$PROJECT_ROOT/.env"
+if [[ ! -f "$ENV_FILE" ]]; then
+	echo "Error: missing configuration file $ENV_FILE. Copy .env.example to .env and fill in the production values." >&2
+	exit 1
+fi
+
+set -a
+# shellcheck disable=SC1091
+. "$ENV_FILE"
+set +a
+
+required_vars=(PROD_IP PROD_PORT PROD_USER PROD_DOMAIN PROD_PUBLIC_DIR PROD_DB_NAME PROD_DB_USER PROD_DB_PASSWORD PROD_DB_HOST PROD_DUMP_FILE)
+for var_name in "${required_vars[@]}"; do
+	if [[ -z "${!var_name:-}" ]]; then
+		echo "Error: $var_name is missing from $ENV_FILE." >&2
+		exit 1
+	fi
+done
+
+ip="$PROD_IP"
+port="$PROD_PORT"
+user="$PROD_USER"
+domain="$PROD_DOMAIN"
+public_dir="$PROD_PUBLIC_DIR"
+db_name="$PROD_DB_NAME"
+db_user="$PROD_DB_USER"
+db_password="$PROD_DB_PASSWORD"
+db_host="$PROD_DB_HOST"
+dump_file="$PROD_DUMP_FILE"
 
 CACHE_DIR="$PROJECT_ROOT/tools/db/cache"
 CACHE_RETENTION_DAYS=7
