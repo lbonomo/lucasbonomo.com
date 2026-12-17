@@ -4,8 +4,10 @@ wordpress/
 uploads/
 tools/*.gz
 tools/*.sql
+tools/db/cache/
 .sass-cache/
 .wp-cli/cache/vendor/
 vendor/
 .wp-cli/cache/
 otros/
+lucasbonomo.com-dump.sql

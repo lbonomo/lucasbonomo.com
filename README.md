@@ -3,10 +3,17 @@
 ## Local environment setup.
 
  - Install [Lando](https://docs.lando.dev/getting-started/installation.html).
+ - To sync the production database and uploads, run `tools/getProd.sh` from the
+   repository root (or use its absolute path from another directory). Downloads
+   are cached daily in `tools/db/cache/`; use `tools/getProd.sh --force` to
+   refresh them. Cache files older than seven days are removed after a successful
+   download and uploads sync.
  - Download `uploads` folder. 
    `rsync -avr vanguard.com.ar:/var/www/lucasbonomo.com/wordpress/wp-content/uploads/* ./uploads/`
 
  - Run `lando start` 
+ - Build the theme with `cd themes/lb-2019 && npm run build`; Lando mounts
+   `themes/lb-2019/dist` as the `lb-2019` WordPress theme, matching production.
  - Run `lando wp --path=/app/wordpress core download`
  - Make `wp-config.php` file
    ```
