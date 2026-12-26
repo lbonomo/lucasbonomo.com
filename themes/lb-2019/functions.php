@@ -58,11 +58,12 @@ if ( ! function_exists( 'lb19_setup' ) ) :
 		// Add theme support for selective refresh for widgets.
 		add_theme_support( 'customize-selective-refresh-widgets' );
 
-		// This theme uses wp_nav_menu() in one location (ver header.php).
+		// Theme navigation menu locations.
 		register_nav_menus(
 			array(
 				'primary'   => esc_html__( 'Primary', 'lb19' ),
 				'secondary' => esc_html__( 'Secondary', 'lb19' ),
+				'footer'    => esc_html__( 'Footer', 'lb19' ),
 			)
 		);
 	}

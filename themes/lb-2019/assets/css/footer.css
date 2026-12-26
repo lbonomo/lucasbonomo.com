@@ -1,3 +1,423 @@
-footer .widget ul {
-    margin: 0;
+/* Site footer
+ * Note: imported before global element/widget rules in style.css,
+ * so selectors are scoped under .site-footer for cascade precedence.
+ */
+
+.site-footer {
+  position: relative;
+  margin-top: 3rem;
+  border-top: 1px solid var(--border, #e5e7eb);
+  background-color: var(--color-primary);
+  color: var(--color-primary-text);
+  width: 100%;
+}
+
+body.page-template-front-page .site-footer,
+body.home.page .site-footer {
+  margin-top: 0;
+}
+
+.site-footer__inner {
+  width: 100%;
+  max-width: 1152px;
+  margin-inline: auto;
+  padding: 3.5rem 1rem 2rem;
+}
+
+@media screen and (min-width: 640px) {
+  .site-footer__inner {
+    padding-inline: 1.5rem;
+  }
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem 2rem;
+}
+
+@media screen and (min-width: 640px) {
+  .site-footer__grid--cols-2,
+  .site-footer__grid--cols-3,
+  .site-footer__grid--cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .site-footer__grid--cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer__grid--cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .site-footer__grid--cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .site-footer__grid--default {
+    grid-template-columns: 1.3fr repeat(3, minmax(0, 1fr));
+  }
+}
+
+.site-footer__col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.site-footer__widget {
+  min-width: 0;
+}
+
+/* Headings */
+.site-footer h1,
+.site-footer h2,
+.site-footer h3,
+.site-footer h4,
+.site-footer h5,
+.site-footer h6,
+.site-footer .site-footer__heading,
+.site-footer .widget-title,
+.site-footer .wp-block-heading {
+  position: relative;
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  color: var(--color-primary-text);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.site-footer .site-footer__heading::after,
+.site-footer .widget-title::after,
+.site-footer .wp-block-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 2rem;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--wp--preset--color--secondary, #f4b400);
+}
+
+/* Body copy */
+.site-footer p,
+.site-footer .site-footer__tagline,
+.site-footer .site-footer__empty {
+  margin: 0 0 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--color-primary-text);
+  color: color-mix(in srgb, var(--color-primary-text) 78%, transparent);
+}
+
+.site-footer p:last-child {
+  margin-bottom: 0;
+}
+
+/* Lists & Menus */
+.site-footer .widget ul,
+.site-footer .widget ol,
+.site-footer .site-footer__list,
+.site-footer .wp-block-latest-posts,
+.site-footer .wp-block-categories,
+.site-footer .wp-block-archives {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.site-footer .widget ul ul,
+.site-footer .widget ol ol,
+.site-footer .site-footer__list ul {
+  margin-top: 0.4rem;
+  padding-left: 0.875rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  border-left-color: color-mix(in srgb, var(--color-primary-text) 16%, transparent);
+}
+
+/* Links */
+.site-footer a,
+.site-footer .widget a,
+.site-footer h1 a,
+.site-footer h2 a,
+.site-footer h3 a,
+.site-footer h4 a,
+.site-footer h5 a,
+.site-footer h6 a {
+  color: var(--color-primary-text);
+  color: color-mix(in srgb, var(--color-primary-text) 82%, transparent);
+  font-weight: 400;
+  text-decoration: none;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.site-footer a:hover,
+.site-footer .widget a:hover {
+  color: var(--color-primary-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.site-footer a:focus-visible,
+.site-footer button:focus-visible,
+.site-footer input:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Brand column */
+.site-footer .site-footer__col--brand {
+  gap: 1rem;
+}
+
+.site-footer .site-footer__brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: fit-content;
+  color: var(--color-primary-text);
+  text-decoration: none;
+}
+
+.site-footer .site-footer__brand-link:hover {
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+.site-footer .site-footer__logo {
+  display: block;
+  width: auto;
+  height: 2.25rem;
+  flex-shrink: 0;
+}
+
+.site-footer .site-footer__brand-name {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--color-primary-text);
+}
+
+.site-footer .site-footer__tagline {
+  max-width: 34ch;
+}
+
+/* Recent posts list */
+.site-footer .site-footer__post-list {
+  gap: 0.85rem;
+}
+
+.site-footer .site-footer__post-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  text-decoration: none;
+}
+
+.site-footer .site-footer__post-link:hover {
+  text-decoration: none;
+}
+
+.site-footer .site-footer__post-link:hover .site-footer__post-title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-footer .site-footer__post-title {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.site-footer .site-footer__post-date {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--color-primary-text);
+  color: color-mix(in srgb, var(--color-primary-text) 58%, transparent);
+}
+
+/* Tags / Categories pills */
+.site-footer .site-footer__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.site-footer .site-footer__tag,
+.site-footer .tag-cloud-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.7rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-color: color-mix(in srgb, var(--color-primary-text) 20%, transparent);
+  background-color: rgba(255, 255, 255, 0.06);
+  background-color: color-mix(in srgb, var(--color-primary-text) 6%, transparent);
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  color: var(--color-primary-text);
+  color: color-mix(in srgb, var(--color-primary-text) 85%, transparent);
+  text-decoration: none;
+}
+
+.site-footer .site-footer__tag:hover,
+.site-footer .tag-cloud-link:hover {
+  border-color: var(--wp--preset--color--secondary, #f4b400);
+  background-color: rgba(255, 255, 255, 0.12);
+  background-color: color-mix(in srgb, var(--color-primary-text) 12%, transparent);
+  color: var(--color-primary-text);
+  text-decoration: none;
+}
+
+/* Search form (default + native search widgets) */
+.site-footer .site-footer__search,
+.site-footer .widget_search .search-form,
+.site-footer .wp-block-search__inside-wrapper {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.site-footer .site-footer__search-input,
+.site-footer .widget_search .search-field,
+.site-footer .wp-block-search__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-color: color-mix(in srgb, var(--color-primary-text) 24%, transparent);
+  background-color: rgba(255, 255, 255, 0.08);
+  background-color: color-mix(in srgb, var(--color-primary-text) 8%, transparent);
+  color: var(--color-primary-text);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.site-footer .site-footer__search-input::placeholder,
+.site-footer .widget_search .search-field::placeholder,
+.site-footer .wp-block-search__input::placeholder {
+  color: var(--color-primary-text);
+  color: color-mix(in srgb, var(--color-primary-text) 55%, transparent);
+}
+
+.site-footer .site-footer__search-btn,
+.site-footer .widget_search .search-submit,
+.site-footer .wp-block-search__button {
+  flex-shrink: 0;
+  padding: 0.55rem 0.95rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background-color: var(--wp--preset--color--secondary, #f4b400);
+  color: #111827;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.site-footer .site-footer__search-btn:hover,
+.site-footer .widget_search .search-submit:hover,
+.site-footer .wp-block-search__button:hover {
+  opacity: 0.9;
+}
+
+.site-footer .widget_search label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.site-footer .wp-block-search__label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--color-primary-text);
+}
+
+/* Bottom bar */
+.site-footer__bottom {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top-color: color-mix(in srgb, var(--color-primary-text) 14%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+@media screen and (min-width: 640px) {
+  .site-footer__bottom {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.site-footer .site-footer__copyright {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-primary-text);
+  color: color-mix(in srgb, var(--color-primary-text) 65%, transparent);
+}
+
+.site-footer .site-footer__back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-color: color-mix(in srgb, var(--color-primary-text) 18%, transparent);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-primary-text);
+  color: color-mix(in srgb, var(--color-primary-text) 80%, transparent);
+  text-decoration: none;
+}
+
+.site-footer .site-footer__back-to-top:hover {
+  border-color: var(--wp--preset--color--secondary, #f4b400);
+  background-color: rgba(255, 255, 255, 0.08);
+  background-color: color-mix(in srgb, var(--color-primary-text) 8%, transparent);
+  color: var(--color-primary-text);
+  text-decoration: none;
+}
+
+.site-footer__back-to-top-icon {
+  width: 0.9rem;
+  height: 0.9rem;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer a,
+  .site-footer .widget a,
+  .site-footer .site-footer__search-btn,
+  .site-footer .widget_search .search-submit,
+  .site-footer .wp-block-search__button {
+    transition: none;
+  }
 }
